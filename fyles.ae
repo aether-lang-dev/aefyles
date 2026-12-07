@@ -45,7 +45,7 @@ const COLS = 4
 // on_hover's closure receives 1 on enter and 0 on exit, which is exactly the
 // "hovered" flag, so the handler is just `_bg(h, entered)`.
 
-_nav_bg(h: int, hover: int) {
+_nav_bg(h: aether_ui.Widget, hover: int) {
     if hover == 1 {
         aether_ui.style_bg_color(h, 0.34, 0.58, 0.98, 1.0)
     } else {
@@ -53,7 +53,7 @@ _nav_bg(h: int, hover: int) {
     }
 }
 
-_sidebar_bg(h: int, hover: int) {
+_sidebar_bg(h: aether_ui.Widget, hover: int) {
     if hover == 1 {
         aether_ui.style_bg_color(h, 0.27, 0.30, 0.37, 1.0)
     } else {
@@ -61,7 +61,7 @@ _sidebar_bg(h: int, hover: int) {
     }
 }
 
-_cell_bg(h: int, is_dir: int, hover: int) {
+_cell_bg(h: aether_ui.Widget, is_dir: int, hover: int) {
     if is_dir == 1 {
         if hover == 1 {
             aether_ui.style_bg_color(h, 0.28, 0.43, 0.64, 1.0)
@@ -78,7 +78,7 @@ _cell_bg(h: int, is_dir: int, hover: int) {
 }
 
 // Accent nav button (Home / Up) in the sidebar.
-style_nav_btn(h: int) {
+style_nav_btn(h: aether_ui.Widget) {
     _nav_bg(h, 0)
     aether_ui.style_text_color(h, 1.0, 1.0, 1.0)
     aether_ui.style_corner_radius(h, 8.0)
@@ -90,7 +90,7 @@ style_nav_btn(h: int) {
 }
 
 // A flat favourites row.
-style_sidebar_btn(h: int) {
+style_sidebar_btn(h: aether_ui.Widget) {
     _sidebar_bg(h, 0)
     aether_ui.style_text_color(h, 0.90, 0.92, 0.96)
     aether_ui.style_corner_radius(h, 8.0)
@@ -103,7 +103,7 @@ style_sidebar_btn(h: int) {
 
 // A folder/file card. Folders get a blue tint, files a neutral slate, so the
 // grid reads by kind at a glance; both brighten on hover.
-style_cell(h: int, is_dir: int) {
+style_cell(h: aether_ui.Widget, is_dir: int) {
     _cell_bg(h, is_dir, 0)
     aether_ui.style_text_color(h, 0.90, 0.92, 0.96)
     aether_ui.style_corner_radius(h, 10.0)
@@ -138,7 +138,7 @@ activate(grid_cell: @keep ptr, label_cell: @keep ptr, cwd_cell: @keep ptr, show_
     if is_dir == 1 {
         glue.cwd_set(cwd_cell, target)
         shown = model.short_path(target, 34)
-        aether_ui.set_text(glue.cell_get(label_cell), shown)
+        aether_ui.set_text(glue.cell_get(label_cell) as aether_ui.Widget, shown)
         repaint(grid_cell, label_cell, cwd_cell, show_cell)
     } else {
         glue.open_path(target)
@@ -151,7 +151,7 @@ go_up(grid_cell: @keep ptr, label_cell: @keep ptr, cwd_cell: @keep ptr, show_cel
 }
 
 // Place one entry button into the grid at flat index `slot` (row-major).
-add_cell(grid_handle: int, grid_cell: @keep ptr, label_cell: @keep ptr, cwd_cell: @keep ptr, show_cell: @keep ptr,
+add_cell(grid_handle: aether_ui.Widget, grid_cell: @keep ptr, label_cell: @keep ptr, cwd_cell: @keep ptr, show_cell: @keep ptr,
          slot: int, label: string, target: string, is_dir: int) {
     cell = aether_ui.btn(label) callback {
         activate(grid_cell, label_cell, cwd_cell, show_cell, target, is_dir)
@@ -169,7 +169,7 @@ add_cell(grid_handle: int, grid_cell: @keep ptr, label_cell: @keep ptr, cwd_cell
 // row. Everything else is whatever model.read_entries returns, in order.
 
 repaint(grid_cell: @keep ptr, label_cell: @keep ptr, cwd_cell: @keep ptr, show_cell: @keep ptr) {
-    grid_handle = glue.cell_get(grid_cell)
+    grid_handle = glue.cell_get(grid_cell) as aether_ui.Widget
     aether_ui.clear_children(grid_handle)
 
     here = glue.cwd_get(cwd_cell)
@@ -253,7 +253,7 @@ main() {
                 path_label = aether_ui.text(model.short_path(start, 34))
                 aether_ui.style_font_size(path_label, 11)
                 aether_ui.style_text_color(path_label, 0.62, 0.66, 0.72)
-                glue.cell_set(label_cell, path_label)
+                glue.cell_set(label_cell, path_label as int)
 
                 aether_ui.divider()
 
@@ -307,7 +307,7 @@ main() {
             file_grid = aether_ui.grid(COLS, 16, 16) {
             }
             aether_ui.edge_insets(file_grid, 18, 18, 18, 18)
-            glue.cell_set(grid_cell, file_grid)
+            glue.cell_set(grid_cell, file_grid as int)
         }
         // The macOS surface sizes the window to the root view's fitting size
         // (setContentView without a fill pin), so pin the root for a correctly
