@@ -83,7 +83,7 @@ style_nav_btn(h: aether_ui.Widget) {
     aether_ui.style_text_color(h, 1.0, 1.0, 1.0)
     aether_ui.style_corner_radius(h, 8.0)
     aether_ui.style_font_size(h, 13.0)
-    aether_ui.height(h, 34)
+    aether_ui.style_height(h, 34)
     aether_ui.on_hover(h) callback |entered: int| {
         _nav_bg(h, entered)
     }
@@ -95,7 +95,7 @@ style_sidebar_btn(h: aether_ui.Widget) {
     aether_ui.style_text_color(h, 0.90, 0.92, 0.96)
     aether_ui.style_corner_radius(h, 8.0)
     aether_ui.style_font_size(h, 13.0)
-    aether_ui.height(h, 34)
+    aether_ui.style_height(h, 34)
     aether_ui.on_hover(h) callback |entered: int| {
         _sidebar_bg(h, entered)
     }
@@ -108,8 +108,8 @@ style_cell(h: aether_ui.Widget, is_dir: int) {
     aether_ui.style_text_color(h, 0.90, 0.92, 0.96)
     aether_ui.style_corner_radius(h, 10.0)
     aether_ui.style_font_size(h, 13.0)
-    aether_ui.width(h, 158)
-    aether_ui.height(h, 46)
+    aether_ui.style_width(h, 158)
+    aether_ui.style_height(h, 46)
     aether_ui.on_hover(h) callback |entered: int| {
         _cell_bg(h, is_dir, entered)
     }
@@ -298,7 +298,7 @@ main() {
             }
             aether_ui.style_bg_color(sidebar, 0.13, 0.14, 0.17, 1.0)
             aether_ui.edge_insets(sidebar, 16, 14, 16, 14)
-            aether_ui.width(sidebar, 240)
+            aether_ui.style_width(sidebar, 240)
 
             // The grid sits directly beside the sidebar. (A scrollview would
             // give long-directory scrolling, but NSScrollView mis-positions a
@@ -312,8 +312,8 @@ main() {
         // The macOS surface sizes the window to the root view's fitting size
         // (setContentView without a fill pin), so pin the root for a correctly
         // sized window.
-        aether_ui.width(root_v, 980)
-        aether_ui.height(root_v, 600)
+        aether_ui.style_width(root_v, 980)
+        aether_ui.style_height(root_v, 600)
         // Dark canvas behind everything so the cards and sidebar sit on one
         // cohesive surface (the content area is otherwise the light window bg).
         aether_ui.style_bg_color(root_v, 0.10, 0.11, 0.13, 1.0)
